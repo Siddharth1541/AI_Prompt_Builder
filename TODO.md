@@ -1,0 +1,5 @@
+- [x] Confirm which Python executables exist on PATH (Python 3.14.6 found)
+- [x] Install/enable a valid Python interpreter (Python 3.14.6 available)
+- [x] Recreate .venv using the valid python.exe
+- [x] Install dependencies from requirements.txt
+- [x] Run `python app.py` and verify Flask starts (Running on http://127.0.0.1:5000)

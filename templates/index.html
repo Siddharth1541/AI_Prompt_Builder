@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ website_title }}</title>
+    <meta name="description"
+        content="A 7-step interactive wizard to create perfectly structured and optimized prompts for Large Language Models.">
+
+    <!-- SVG-based Favicon matching the branding logo -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%232dd4bf' stroke-width='2.5' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Modular Custom CSS stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body class="gradient-bg text-slate-100 min-h-screen flex flex-col font-sans selection:bg-[#2dd4bf]/20">
+
+    <!-- Header Navigation -->
+    <header class="w-full max-w-6xl mx-auto px-6 py-5 flex justify-between items-center border-b border-slate-900/60">
+        <div id="logo-container"
+            class="flex items-center space-x-2.5 cursor-pointer hover:opacity-85 transition-opacity">
+            <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-extrabold text-slate-950 text-sm shadow-sm">
+                {{ logo_short_text }}
+            </div>
+            <div class="flex items-center text-xs font-semibold select-none">
+                <span class="text-slate-250">{{ logo_main_text }}</span>
+                <span class="text-slate-600 mx-1.5">/</span>
+                <span class="text-slate-550">{{ logo_sub_text }}</span>
+            </div>
+        </div>
+        <div class="flex items-center space-x-5 flex-wrap justify-end">
+            <button onclick="jumpToStep(1)" class="text-xs font-extrabold text-slate-400 hover:text-[#2dd4bf] transition-colors uppercase tracking-wider select-none">
+                Home
+            </button>
+            <!-- Dark / Light Mode Switch (Interactive) -->
+            <div class="flex items-center select-none gap-2">
+                <div class="relative inline-block w-8 align-middle select-none transition duration-200 ease-in">
+                    <input type="checkbox" name="toggle" id="toggle" checked
+                        class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-slate-950 border-4 border-slate-800 appearance-none cursor-pointer right-0" />
+                    <label for="toggle"
+                        class="toggle-label block overflow-hidden h-4 rounded-full bg-[#2dd4bf] cursor-pointer"></label>
+                </div>
+                <span class="text-[10px] font-extrabold text-slate-500 tracking-wider uppercase" id="theme-label">Dark
+                    Mode</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-6xl mx-auto px-6 py-12 flex flex-col justify-center">
+
+        <!-- Big Centered Page Title & Subtitle -->
+        <div class="text-center mb-10">
+            <h1 class="text-5xl md:text-6xl font-black text-slate-100 tracking-tight">
+                {{ hero_title | safe }}
+            </h1>
+            <p class="text-slate-400 text-base mt-4 max-w-2xl mx-auto font-medium leading-relaxed">
+                {{ hero_subtitle }}
+            </p>
+            <div class="gradient-divider w-full max-w-3xl mx-auto mt-8"></div>
+        </div>
+
+        <!-- Step Wizard Card Container (Removed glass-panel, made borderless/transparent and wider) -->
+        <div id="wizard-card"
+            class="rounded-2xl p-0 relative overflow-hidden transition-all duration-500 max-w-5xl mx-auto w-full flex flex-col flex-1">
+
+            <!-- Header of active step -->
+            <div class="mb-8 flex justify-between items-start">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-100" id="step-title">Loading Step...</h2>
+                    <p class="text-slate-400 text-sm mt-2 font-medium" id="step-description">Step description goes
+                        here...</p>
+                </div>
+                <!-- Step Counter Pill on Right -->
+                <span
+                    class="text-xs font-extrabold text-slate-400 tracking-wider uppercase border border-slate-800 bg-[#161719] px-3.5 py-1.5 rounded-full whitespace-nowrap"
+                    id="step-number-label">
+                    Step 1 of 7
+                </span>
+            </div>
+
+            <!-- Dynamic Dynamic Step Interactive Form -->
+            <div class="mb-10 flex-1 flex flex-col" id="step-content">
+                <!-- Input elements are dynamically injected here -->
+            </div>
+
+            <!-- Action Buttons Footer -->
+            <div class="flex items-center justify-between border-t border-slate-800/85 pt-6 mt-8">
+                <!-- Back Button -->
+                <button id="btn-back" onclick="prevStep()"
+                    class="px-7 py-3 text-sm font-bold text-slate-300 bg-[#161719] border border-slate-800 hover:bg-slate-800 rounded-xl transition-all duration-300 flex items-center gap-1.5">
+                    ← Back
+                </button>
+
+
+
+                <!-- Next / Copy Button -->
+                <button id="btn-next" onclick="nextStep()"
+                    class="px-7 py-3 rounded-xl bg-[#2dd4bf] hover:bg-[#20bca7] text-slate-950 font-extrabold text-sm transition-all duration-350 flex items-center">
+                    <span id="next-btn-text">Next →</span>
+                </button>
+            </div>
+
+            <!-- Footer Stepper Tracker Timeline Indicator -->
+            <div class="flex items-center justify-center gap-3 mt-10 border-t border-slate-850 pt-8 flex-wrap"
+                id="stepper-bar">
+                <!-- Stepper nodes will be dynamically inserted here -->
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Information -->
+    <footer class="w-full max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center border-t border-slate-900/60 mt-8 gap-4 text-[10px] text-slate-600">
+        <p>&copy; 2026 {{ footer_text }}</p>
+        <div class="flex items-center space-x-4">
+            <a href="https://instagram.com/siddarth__a_" target="_blank" rel="noopener noreferrer" class="hover:text-[#2dd4bf] transition-colors flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.51"></line>
+                </svg>
+                <span>siddarth__a_</span>
+            </a>
+            <a href="https://instagram.com/abhishekx_16" target="_blank" rel="noopener noreferrer" class="hover:text-[#2dd4bf] transition-colors flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.51"></line>
+                </svg>
+                <span>abhishekx_16</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Copy Success Toast Notification -->
+    <div id="copy-toast"
+        class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl shadow-xl shadow-emerald-500/10 border border-emerald-400/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        
+        <span>Prompt copied to clipboard!</span>
+    </div>
+
+    <!-- Modular Javascript scripts -->
+    <script src="{{ url_for('static', filename='js/steps.js') }}"></script>-
+    <script src="{{ url_for('static', filename='js/wizard.js') }}"></script>
+</body>
+
+</html>

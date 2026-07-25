@@ -1,0 +1,253 @@
+/* Custom styles matching the exact visual style in screenshots */
+body {
+    background-color: #0c0d0e;
+    background-image: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.08) 0%, transparent 60%);
+    background-attachment: fixed;
+}
+
+.glass-panel {
+    background: #141517;
+    border: 1px solid #222426;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #60a5fa, #2dd4bf, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #2dd4bf, #3b82f6, #a78bfa, transparent);
+    opacity: 0.8;
+}
+
+
+
+/* Custom animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Toggle Switch Styling */
+.toggle-checkbox:checked {
+    right: 0;
+    border-color: #2dd4bf;
+}
+
+.toggle-checkbox:checked+.toggle-label {
+    background-color: #2dd4bf;
+}
+
+/* Day Mode (Light Theme) Overrides */
+body.light-mode {
+    background-color: #f8fafc;
+    background-image: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.15) 0%, transparent 60%);
+    color: #1e293b;
+}
+
+/* Headings and Main Text */
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode #step-title {
+    color: #0f172a !important;
+}
+
+body.light-mode p,
+body.light-mode #step-description {
+    color: #475569 !important;
+}
+
+body.light-mode header {
+    border-color: #e2e8f0;
+}
+
+body.light-mode header span {
+    color: #475569;
+}
+
+body.light-mode #theme-label {
+    color: #64748b !important;
+}
+
+body.light-mode #step-number-label {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #475569 !important;
+}
+
+/* Wizard Options / Interactive Buttons */
+body.light-mode #step-content button {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode #step-content button:hover {
+    border-color: #94a3b8 !important;
+    background-color: #f8fafc !important;
+}
+
+body.light-mode #step-content button .text-slate-100,
+body.light-mode #step-content button .text-slate-200 {
+    color: #0f172a !important;
+}
+
+body.light-mode #step-content button .text-slate-350,
+body.light-mode #step-content button .text-slate-400 {
+    color: #475569 !important;
+}
+
+body.light-mode #step-content button .text-slate-300 {
+    color: #334155 !important;
+}
+
+/* Active option states */
+body.light-mode #step-content button.bg-indigo-600\/10 {
+    background-color: rgba(45, 212, 191, 0.1) !important;
+    border-color: #0d9488 !important;
+    color: #0d9488 !important;
+    box-shadow: 0 0 20px -3px rgba(13, 148, 136, 0.15) !important;
+}
+
+body.light-mode #step-content button.bg-indigo-600\/10 .text-slate-100,
+body.light-mode #step-content button.bg-indigo-600\/10 .text-slate-200 {
+    color: #0d9488 !important;
+}
+
+/* Step 2 design style icons check/dots */
+body.light-mode #step-content button .border-slate-800 {
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode #step-content button .bg-slate-850 {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+}
+
+/* Step 3 color-picker swatches */
+body.light-mode #step-content button .border-\[\#0d0e10\]\/60 {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode #step-content button .font-bold.text-slate-200 {
+    color: #334155 !important;
+}
+
+body.light-mode #step-content h3 {
+    color: #64748b !important;
+}
+
+/* Custom Colors inputs */
+body.light-mode #step-content .bg-\[\#161719\] {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode #step-content input[type="text"] {
+    color: #0f172a !important;
+}
+
+body.light-mode #step-content label {
+    color: #475569 !important;
+}
+
+body.light-mode #step-content button.bg-\[\#161719\]\/80 {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #475569 !important;
+}
+
+body.light-mode #step-content button.bg-\[\#161719\]\/80:hover {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+/* Step 5 Form Fields inputs/textarea */
+body.light-mode #step-content input[type="text"],
+body.light-mode #step-content textarea {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+body.light-mode #step-content input[type="text"]::placeholder,
+body.light-mode #step-content textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+body.light-mode #step-content input[type="text"]:focus,
+body.light-mode #step-content textarea:focus {
+    border-color: #0d9488 !important;
+}
+
+/* Step 7 Prompt Display */
+body.light-mode #step-content .bg-slate-950\/85 {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode #step-content #prompt-output-inline {
+    color: #1e293b !important;
+}
+
+/* Navigation & Action Buttons Footer */
+body.light-mode #wizard-card {
+    border-color: #e2e8f0 !important;
+}
+
+body.light-mode #wizard-card .border-t {
+    border-color: #e2e8f0 !important;
+}
+
+body.light-mode #btn-back,
+body.light-mode #btn-reset-inline {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #475569 !important;
+}
+
+body.light-mode #btn-back:hover,
+body.light-mode #btn-reset-inline:hover {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+body.light-mode #wizard-card button.text-slate-500 {
+    color: #64748b !important;
+}
+
+body.light-mode #wizard-card button.text-slate-500:hover {
+    color: #334155 !important;
+}
+
+/* Stepper bar timeline dots and lines */
+body.light-mode #stepper-bar .border-slate-800 {
+    border-color: #e2e8f0 !important;
+}
+
+body.light-mode #stepper-bar .bg-\[\#0d0e10\] {
+    background-color: #ffffff !important;
+}
+
+body.light-mode #stepper-bar .text-slate-600 {
+    color: #94a3b8 !important;
+}
+
+body.light-mode #stepper-bar .bg-slate-800 {
+    background-color: #e2e8f0 !important;
+}
